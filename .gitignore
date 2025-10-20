@@ -1,0 +1,13 @@
+.env
+.venv
+.ruff_cache
+.mypy_cache
+.pytest_cache
+.files
+.chainlit
+.uvcache
+
+__pycache__
+chainlit.md
+docker.env
+deployment.md

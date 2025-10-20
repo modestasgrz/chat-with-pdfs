@@ -1,0 +1,36 @@
+[project]
+name = "rag_chatbot"
+version = "0.1.0"
+description = "A demonstration RAG chatbot using Chainlit, PGVector, and Gemini LLM."
+authors = [ { name = "Modestas Grazys", email = "modestas.grazys.grz@gmail.com" } ]
+requires-python = ">=3.12"
+dependencies = [
+    "chainlit>=0.7.800", # UI and asynchronous chat framework
+    "psycopg2-binary>=2.9.0", # PostgreSQL client with PGVector support
+    "sentence-transformers>=2.2.0", # Embedding model for vector search
+    "huggingface-hub>=0.23,<0.24", # Pin to HTTP downloader that avoids rust-based hf_transfer
+    "PyPDF2>=3.0.0", # Gemini LLM API client
+    "typing-extensions>=4.0.0", # Backport of typing features for type hints
+    "pytest>=7.0.0", # Testing framework
+    "pytest-mock>=3.10.0", # Mocking utilities for tests
+    "loguru>=0.7.3",
+    "reportlab>=4.4.4",
+    "pytest-asyncio>=1.2.0",
+    "google-genai>=1.45.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.1.0", # Linter and formatter
+    "mypy>=1.2", # Static type checker
+]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 88
+exclude = ["node_modules", "*.egg-info", ".git", ".mypy_cache", ".ruff_cache"]
+lint.ignore = []
